@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EasyShop - Tienda online de productos tecnológicos con stock garantizado">
+    <meta name="keywords" content="tecnología, teclados, mouse, monitores, webcam, tienda online">
+    <title>EasyShop - Tienda Online de Tecnología</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="loader" class="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <header>
+        <nav class="navbar" role="navigation">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <h1>EasyShop</h1>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Buscar productos..." aria-label="Buscar productos">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#tecnologia">Ventajas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="user-btn" aria-label="Cuenta de usuario">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="carrito-btn" id="carritoBtn" aria-label="Ver carrito">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="carritoBadge">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div id="carritoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Carrito de Compras</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="carritoItems">
+                <p class="carrito-vacio">Tu carrito está vacío</p>
+            </div>
+            <div class="modal-footer">
+                <div class="total-carrito">
+                    <span>Total:</span>
+                    <span id="totalCarrito">$0</span>
+                </div>
+                <button class="btn-primary" id="btnCheckout">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-credit-card"></i> Finalizar Compra</h2>
+                <button class="close-checkout">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="checkout-container">
+                    <div class="checkout-left">
+                        <h3>Datos de Contacto</h3>
+                        <form id="checkoutForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nombreCompleto">Nombre Completo *</label>
+                                    <input type="text" id="nombreCompleto" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="rut">RUT *</label>
+                                    <input type="text" id="rut" placeholder="12.345.678-9" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="emailPago">Email *</label>
+                                    <input type="email" id="emailPago" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefono">Teléfono *</label>
+                                    <input type="tel" id="telefono" placeholder="+56 9 1234 5678" required>
+                                </div>
+                            </div>
+                            
+                            <h3 style="margin-top: 2rem;">Método de Entrega</h3>
+                            
+                            <div class="metodos-entrega">
+                                <label class="metodo-entrega-card">
+                                    <input type="radio" name="metodoEntrega" value="retiro" checked>
+                                    <div class="metodo-content">
+                                        <i class="fas fa-store"></i>
+                                        <span>Retiro en Tienda</span>
+                                        <p class="metodo-desc">Sin costo adicional</p>
+                                    </div>
+                                </label>
+                                <label class="metodo-entrega-card">
+                                    <input type="radio" name="metodoEntrega" value="despacho">
+                                    <div class="metodo-content">
+                                        <i class="fas fa-truck"></i>
+                                        <span>Despacho a Domicilio</span>
+                                        <p class="metodo-desc">+ $5.000</p>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div id="datosDespacho" style="display: none;">
+                                <div class="form-group">
+                                    <label for="direccion">Dirección *</label>
+                                    <input type="text" id="direccion" placeholder="Calle, número, depto/casa">
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="ciudad">Ciudad *</label>
+                                        <input type="text" id="ciudad">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="region">Región *</label>
+                                        <select id="region">
+                                            <option value="">Selecciona región</option>
+                                            <option value="metropolitana">Metropolitana</option>
+                                            <option value="valparaiso">Valparaíso</option>
+                                            <option value="biobio">Biobío</option>
+                                            <option value="araucania">Araucanía</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h3 style="margin-top: 2rem;">Método de Pago</h3>
+                            
+                            <div class="metodos-pago">
+                                <label class="metodo-pago-card">
+                                    <input type="radio" name="metodoPago" value="tarjeta" checked>
+                                    <div class="metodo-content">
+                                        <i class="fas fa-credit-card"></i>
+                                        <span>Tarjeta de Crédito/Débito</span>
+                                    </div>
+                                </label>
+                                <label class="metodo-pago-card">
+                                    <input type="radio" name="metodoPago" value="transferencia">
+                                    <div class="metodo-content">
+                                        <i class="fas fa-university"></i>
+                                        <span>Transferencia Bancaria</span>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div id="datosTarjeta" class="datos-tarjeta">
+                                <div class="form-group">
+                                    <label for="numeroTarjeta">Número de Tarjeta *</label>
+                                    <input type="text" id="numeroTarjeta" placeholder="1234 5678 9012 3456" maxlength="19">
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="fechaExp">Fecha Exp. *</label>
+                                        <input type="text" id="fechaExp" placeholder="MM/AA" maxlength="5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cvv">CVV *</label>
+                                        <input type="text" id="cvv" placeholder="123" maxlength="3">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nombreTarjeta">Nombre en Tarjeta *</label>
+                                        <input type="text" id="nombreTarjeta" placeholder="Como aparece en la tarjeta">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn-pagar">
+                                <i class="fas fa-lock"></i> Pagar Ahora
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="checkout-right">
+                        <h3>Resumen del Pedido</h3>
+                        <div id="resumenPedido" class="resumen-pedido">
+                        </div>
+                        <div class="resumen-totales">
+                            <div class="resumen-linea">
+                                <span>Subtotal:</span>
+                                <span id="subtotalPedido">$0</span>
+                            </div>
+                            <div class="resumen-linea">
+                                <span>Envío:</span>
+                                <span id="envio">Gratis (Retiro en tienda)</span>
+                            </div>
+                            <div class="resumen-linea total">
+                                <span>Total a Pagar:</span>
+                                <span id="totalPedido">$0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="garantias-pago">
+                            <div class="garantia-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Pago 100% Seguro</span>
+                            </div>
+                            <div class="garantia-item">
+                                <i class="fas fa-truck"></i>
+                                <span>Envío en 24-48hrs</span>
+                            </div>
+                            <div class="garantia-item">
+                                <i class="fas fa-undo"></i>
+                                <span>Devolución Gratis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Tecnología de Última Generación</h2>
+                <p>Stock garantizado con validación en tiempo real</p>
+                <a href="#productos" class="btn-primary">Ver Productos</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <span><i class="fas fa-home"></i> Inicio</span> / 
+            <span>Productos</span>
+        </div>
+    </div>
+
+    <section id="productos" class="productos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Productos Destacados</h2>
+                <div class="filtros">
+                    <select id="categoriaFilter" aria-label="Filtrar por categoría">
+                        <option value="todos">Todas las categorías</option>
+                        <option value="teclados">Teclados</option>
+                        <option value="mouse">Mouse</option>
+                        <option value="monitores">Monitores</option>
+                        <option value="accesorios">Accesorios</option>
+                    </select>
+                    <select id="precioFilter" aria-label="Ordenar por precio">
+                        <option value="default">Ordenar por</option>
+                        <option value="menor">Menor precio</option>
+                        <option value="mayor">Mayor precio</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="productos-grid" id="productosGrid">
+            </div>
+        </div>
+    </section>
+
+    <section id="tecnologia" class="tecnologia">
+        <div class="container">
+            <h2 class="section-title">¿Por Qué Elegirnos?</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <i class="fas fa-check-double tech-icon"></i>
+                    <h3>Stock Verificado</h3>
+                    <p>Sistema automático que garantiza disponibilidad real antes de cada compra</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-dollar-sign tech-icon"></i>
+                    <h3>Precio Final Claro</h3>
+                    <p>IVA incluido desde el inicio. El precio que ves es el que pagas</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-shipping-fast tech-icon"></i>
+                    <h3>Entrega Express</h3>
+                    <p>Despacho en 24 horas. Seguimiento en tiempo real de tu pedido</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo *</label>
+                    <input type="text" id="nombre" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje *</label>
+                    <textarea id="mensaje" rows="5" required aria-required="true"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EasyShop</h3>
+                    <p>Tu tienda de tecnología de confianza</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#tecnologia">Ventajas</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-envelope"></i> info@easyshop.cl</p>
+                    <p><i class="fas fa-phone"></i> +56 9 1234 5678</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 EasyShop - Tecnología con Garantía</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
